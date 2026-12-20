@@ -8,6 +8,15 @@ Live crypto trading signals for Claude Code, OpenAI Codex, Cursor, Windsurf & 30
 
 Updates, new features and how-tos: follow [@x70signals on X](https://x.com/x70signals).
 
+## Start in two minutes
+
+1. **Connect.** In Claude Code: `claude mcp add --transport http trading-signals https://signals.x70.ai/mcp/connect`, then `/mcp` → trading-signals → Authenticate. Sign in on the page that opens: 14 days of Pro, no card. Other clients are under [Install](#install).
+2. **Ask once.** *"Get me the latest crypto trading signals."*
+3. **Make it run by itself.** Signals come at any hour, and an agent that only answers when asked misses most of them. Pick one:
+   - **Paper-trade every signal.** Paste the ready prompt from the [API Key page](https://signals.x70.ai/dashboard/mcp-key?utm_source=github&utm_medium=readme&utm_content=start#paper-bot) into Claude Code, Codex or Cursor. A small bot checks every 5 minutes, takes each new signal as a $100 paper position and logs how it ends. No real orders.
+   - **Have the agent wait.** *"Use wait_for_signal and tell me each new signal as it comes."*
+   - **Send them to Discord or Slack.** *"Send every new signal to my Discord webhook: &lt;url&gt;."*
+
 ## Install
 
 ### Claude Code Plugin (recommended)
@@ -64,7 +73,7 @@ url = "https://signals.x70.ai/mcp"
 bearer_token_env_var = "SIGNALS_API_KEY"
 ```
 
-Tools: `get_signals`, `get_signal`, `get_signal_history`, `get_stats` (`register` is deprecated — keys come from the dashboard).
+Tools: `get_signals`, `get_signal`, `get_signal_history`, `get_stats`, and for hearing about a signal the moment it is made: `wait_for_signal`, `get_events`, `create_webhook`, `list_webhooks`, `test_webhook`, `delete_webhook` (`register` is deprecated — keys come from the dashboard).
 
 ### OpenAI Codex CLI
 
@@ -158,7 +167,7 @@ The [API Key page](https://signals.x70.ai/dashboard/mcp-key?utm_source=github&ut
 | | No key | Free key | Pro |
 |---|---|---|---|
 | Signals | 3-signal preview | every live signal (up to 100 per request) — coin, direction, confidence, reasoning | everything in Free **+ entry, stop-loss, take-profit, leverage, position size** |
-| History | — | 24 hours | 30 days |
+| History | — | 24 hours | 30 days during the trial; 90 days on the monthly plan; the full history on the yearly plan, from the eighth day after the first payment |
 | Rate limit | 30 calls/hour per IP | 300 calls/hour | 10,000 calls/hour |
 | Price | free | free | **$35/month** or $300/year |
 
